@@ -1,0 +1,156 @@
+.heatmap-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--hm-font, system-ui, -apple-system, sans-serif);
+  background-color: var(--hm-bg, transparent);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.heatmap-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--hm-title-color, #333);
+  margin: 0;
+}
+
+.heatmap-wrapper {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.heatmap-grid-area {
+  display: flex;
+  flex-direction: column;
+}
+
+.heatmap-x-labels {
+  display: flex;
+  padding-left: var(--y-label-width, 40px);
+}
+
+.heatmap-x-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--hm-label-color, #555);
+  user-select: none;
+}
+
+.heatmap-row {
+  display: flex;
+  align-items: center;
+}
+
+.heatmap-y-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  font-size: 0.75rem;
+  color: var(--hm-label-color, #555);
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.heatmap-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  cursor: default;
+  position: relative;
+  border-radius: var(--hm-cell-radius, 0);
+}
+
+.heatmap-cell:hover {
+  opacity: 0.85;
+  outline: 2px solid var(--hm-hover-outline, #333);
+  outline-offset: -1px;
+  z-index: 1;
+  transform: scale(1.04);
+}
+
+.heatmap-cell-label {
+  font-size: 0.65rem;
+  color: var(--hm-cell-label-color, #333);
+  font-weight: 500;
+  pointer-events: none;
+  text-shadow: var(--hm-cell-label-shadow, 0 0 3px rgba(255, 255, 255, 0.8));
+}
+
+/* Gradient legend */
+.heatmap-gradient-legend {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 60px;
+}
+
+.heatmap-gradient-legend-horizontal {
+  flex-direction: row;
+  min-width: unset;
+}
+
+.heatmap-gradient-bar {
+  border-radius: 3px;
+  border: 1px solid #ccc;
+}
+
+.heatmap-gradient-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--hm-label-color, #555);
+}
+
+.heatmap-gradient-labels-vertical {
+  flex-direction: column-reverse;
+  height: 100%;
+}
+
+.heatmap-gradient-labels-horizontal {
+  flex-direction: row;
+  width: 100%;
+}
+
+/* Tooltip */
+.heatmap-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--hm-tooltip-bg, #fff);
+  border: 1px solid var(--hm-tooltip-border, #ddd);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: var(--hm-tooltip-color, #333);
+  box-shadow: var(--hm-tooltip-shadow, 0 2px 8px rgba(0, 0, 0, 0.15));
+  z-index: 1000;
+  white-space: nowrap;
+  font-family: var(--hm-font, system-ui, -apple-system, sans-serif);
+}
+
+.heatmap-tooltip-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.heatmap-tooltip-row {
+  display: flex;
+  gap: 6px;
+}
+
+.heatmap-tooltip-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  align-self: center;
+}
